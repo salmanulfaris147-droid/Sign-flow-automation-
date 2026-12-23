@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signflow-automation"
+version = "0.1.0"
+description = "CLI utilities for signage and large-format print production workflows."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "SignFlow contributors" }]
+dependencies = [
+  "pypdf>=4.0.0",
+  "rich>=13.7.0"
+]
+
+[project.scripts]
+signflow = "signflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["signflow*"]
